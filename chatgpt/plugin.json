@@ -29,7 +29,9 @@
           "Hur bedömer Bolagsverket om ett företagsnamn är för likt ett annat?"
         ],
         "logo": "./assets/logo.png",
-        "composerIcon": "./assets/icon.png"
+        "logoDark": "./assets/logo-dark.png",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon-dark.png"
       },
       "onboardingSkill": "./skills/kontrollera-foretagsnamn/SKILL.md",
       "review": {
