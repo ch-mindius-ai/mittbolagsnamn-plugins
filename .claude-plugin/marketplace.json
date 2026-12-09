@@ -1,12 +1,17 @@
 {
   "name": "mittbolagsnamn",
-  "owner": { "name": "Mindius AB", "url": "https://mittbolagsnamn.se" },
-  "metadata": { "description": "Plugins för Mitt Bolagsnamn: testa svenska företagsnamn i din AI-assistent." },
+  "owner": {
+    "name": "Mindius AB",
+    "url": "https://mittbolagsnamn.se"
+  },
+  "metadata": {
+    "description": "Plugins for Mitt Bolagsnamn: check Swedish company names in your AI assistant."
+  },
   "plugins": [
     {
       "name": "mitt-bolagsnamn",
       "source": "./claude/mitt-bolagsnamn",
-      "description": "Kontrollera om ett svenskt företagsnamn troligen går att registrera hos Bolagsverket: bolag, varumärken hos PRV och EUIPO, världskända namn och domäner."
+      "description": "Check whether a Swedish company name is likely to be registrable at Bolagsverket: companies, trademarks at PRV and EUIPO, world-famous names and domains."
     }
   ]
 }

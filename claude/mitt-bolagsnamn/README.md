@@ -1,4 +1,27 @@
-# Mitt Bolagsnamn för Claude
+# Mitt Bolagsnamn for Claude
+
+Check whether a Swedish company name is likely to be registrable at the Swedish Companies Registration Office (Bolagsverket), right in Claude.
+
+The plugin connects to Mitt Bolagsnamn's MCP server (https://mcp.mittbolagsnamn.se) and adds a skill that shows Claude how a check goes: ask for the business description and the company form, run the check, show the assessment and ask its questions.
+
+- **Check:** one name or up to ten suggestions are compared with Bolagsverket's register, trademarks at PRV and EUIPO, world-famous names and domain names.
+- **Assessment:** green, yellow or red, with the reasons and questions that could change it.
+- **Help:** writing the business description, and answers on how Bolagsverket assesses names.
+
+The service answers in Swedish. In Claude Code, install it with:
+
+```
+/plugin install mitt-bolagsnamn --marketplace ch-mindius-ai/mittbolagsnamn-plugins
+```
+
+Checks require an account at [mittbolagsnamn.se](https://mittbolagsnamn.se); you sign in with it the first time Claude uses the service. The assessment is an indication, not a legal decision. Bolagsverket and PRV make the decisions.
+
+- Guide: https://mittbolagsnamn.se/ai-tjanster
+- Privacy: https://mittbolagsnamn.se/integritet
+- Terms: https://mittbolagsnamn.se/villkor
+- Contact: https://mittbolagsnamn.se/kontakt
+
+## På svenska
 
 Kontrollera om ett svenskt företagsnamn troligen går att registrera hos Bolagsverket, direkt i Claude.
 

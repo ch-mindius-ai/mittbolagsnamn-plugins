@@ -1,7 +1,7 @@
 {
   "name": "mitt-bolagsnamn",
   "version": "1.0.0",
-  "description": "Kontrollera om ett svenskt företagsnamn troligen går att registrera hos Bolagsverket: bolag, varumärken hos PRV och EUIPO, världskända namn och domäner.",
+  "description": "Check whether a Swedish company name is likely to be registrable at Bolagsverket: companies, trademarks at PRV and EUIPO, world-famous names and domains.",
   "author": {
     "name": "Mindius AB",
     "url": "https://mittbolagsnamn.se"

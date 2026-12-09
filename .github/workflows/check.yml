@@ -14,4 +14,4 @@ jobs:
       - name: ChatGPT listing within OpenAI's limits and free of sales words
         run: |
           jq -e '.extensions["com.openai"].interface | (.displayName|length) <= 30 and (.shortDescription|length) <= 30 and (.longDescription|length) <= 4000' chatgpt/plugin.json
-          if jq -r '.description, (.extensions["com.openai"].interface | .shortDescription, .longDescription, .capabilities[], .defaultPrompt[])' chatgpt/plugin.json | grep -i -E '\bköp|\bpris|rabatt|uppgradera|prenumer|\bSolo\b|\bByrå\b'; then echo "::error::Sales words in the listing"; exit 1; fi
+          if jq -r '.description, .extensions["com.openai"].publication.translations[].description, (.extensions["com.openai"].interface | .shortDescription, .longDescription, .capabilities[], .defaultPrompt[])' chatgpt/plugin.json | grep -i -E '\bköp|\bpris|rabatt|uppgradera|prenumer|\bSolo\b|\bByrå\b|price|subscri|upgrade|discount'; then echo "::error::Sales words in the listing"; exit 1; fi
