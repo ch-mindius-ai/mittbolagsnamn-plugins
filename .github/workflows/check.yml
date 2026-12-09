@@ -1,0 +1,17 @@
+name: Check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: JSON is valid
+        run: for f in chatgpt/plugin.json chatgpt/mcp.json claude/mitt-bolagsnamn/.claude-plugin/plugin.json claude/mitt-bolagsnamn/.mcp.json .claude-plugin/marketplace.json; do jq empty "$f"; done
+      - name: The skill is the same in both packages
+        run: diff chatgpt/skills/kontrollera-foretagsnamn/SKILL.md claude/mitt-bolagsnamn/skills/kontrollera-foretagsnamn/SKILL.md
+      - name: ChatGPT listing within OpenAI's limits and free of sales words
+        run: |
+          jq -e '.extensions["com.openai"].interface | (.displayName|length) <= 30 and (.shortDescription|length) <= 30 and (.longDescription|length) <= 4000' chatgpt/plugin.json
+          if jq -r '.description, (.extensions["com.openai"].interface | .shortDescription, .longDescription, .capabilities[], .defaultPrompt[])' chatgpt/plugin.json | grep -i -E '\bköp|\bpris|rabatt|uppgradera|prenumer|\bSolo\b|\bByrå\b'; then echo "::error::Sales words in the listing"; exit 1; fi

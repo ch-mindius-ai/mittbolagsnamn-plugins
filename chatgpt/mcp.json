@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "mitt-bolagsnamn": {
+      "type": "streamable-http",
+      "url": "https://mcp.mittbolagsnamn.se",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "mixed",
+            "authorizationUrl": "https://mittbolagsnamn.se/koppla",
+            "tokenUrl": "https://mittbolagsnamn.se/api/oauth/token",
+            "client": { "mode": "cimd" }
+          }
+        }
+      }
+    }
+  }
+}

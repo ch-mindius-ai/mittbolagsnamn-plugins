@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "mitt-bolagsnamn": {
+      "type": "http",
+      "url": "https://mcp.mittbolagsnamn.se"
+    }
+  }
+}

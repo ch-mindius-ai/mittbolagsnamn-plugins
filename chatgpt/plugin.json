@@ -1,0 +1,92 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "mitt-bolagsnamn",
+  "version": "1.0.0",
+  "description": "Kontrollera om ett svenskt företagsnamn troligen går att registrera hos Bolagsverket.",
+  "author": { "name": "Mindius AB", "url": "https://mittbolagsnamn.se" },
+  "homepage": "https://mittbolagsnamn.se/ai-tjanster/chatgpt",
+  "keywords": ["företagsnamn", "bolagsnamn", "Bolagsverket", "aktiebolag", "varumärke", "starta bolag"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Mitt Bolagsnamn",
+        "shortDescription": "Testa svenska företagsnamn",
+        "longDescription": "Ska du starta ett nytt företag eller byta namn på ett befintligt? Mitt Bolagsnamn ger en snabb indikation på om namnet du funderar på verkligen är ledigt, innan du skickar ansökan till Bolagsverket. I chatten får du också kreativ hjälp att bolla namnidéer och skriva en verksamhetsbeskrivning som passar just din företagsidé.\n\nBerätta vad företaget ska göra och vilken företagsform det gäller, så jämförs namnet med:\n- bolag i Bolagsverkets register\n- varumärken hos PRV och EUIPO\n- världskända namn\n- domäner\n\nDu får en grön, gul eller röd bedömning och en förklaring av vad som vägde in: vilka namn och varumärken som liknar ditt, vilka regler som gäller och vilka frågor som kan ändra bedömningen, till exempel om du har ett medgivande eller om bolaget hör till samma koncern.\n\nTesta ett namn, eller upp till tio förslag på en gång och få dem i en tabell. Fråga gärna hur Bolagsverket bedömer namn och varför ditt namn fick sin bedömning.\n\nFör handelsbolag, kommanditbolag, enskild firma och bostadsrättsförening avgör länet, så då får du frågan om var företaget ska ha sitt säte.\n\nTjänsten hjälper dig att välja namn. Den gör inte själva registreringen, varumärkesansökan eller domänköpet åt dig.\n\nKontroller kräver ett konto på mittbolagsnamn.se.\n\nBedömningen är en indikation, inte ett juridiskt besked. Det är Bolagsverket och PRV som fattar besluten.",
+        "developerName": "Mindius AB",
+        "category": "Business",
+        "capabilities": [
+          "Kontrollerar ett eller flera företagsnamn mot Bolagsverket, PRV, EUIPO och domäner",
+          "Hjälper till att skriva verksamhetsbeskrivningen",
+          "Förklarar hur Bolagsverket bedömer namn"
+        ],
+        "websiteURL": "https://mittbolagsnamn.se",
+        "supportURL": "https://mittbolagsnamn.se/kontakt",
+        "privacyPolicyURL": "https://mittbolagsnamn.se/integritet",
+        "termsOfServiceURL": "https://mittbolagsnamn.se/villkor",
+        "defaultPrompt": [
+          "Är namnet Klarvik Bygg ledigt för ett aktiebolag som bygger om badrum?",
+          "Hjälp mig skriva verksamhetsbeskrivningen till mitt nya bolag",
+          "Hur bedömer Bolagsverket om ett företagsnamn är för likt ett annat?"
+        ],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/icon.png"
+      },
+      "onboardingSkill": "./skills/kontrollera-foretagsnamn/SKILL.md",
+      "review": {
+        "commerce": false,
+        "demo_recording_url": "TODO: länk till filmen (Christer)",
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Ett namn för ett aktiebolag med en tydlig beskrivning",
+              "prompt": "Är Klarvik Bygg AB ledigt? Bolaget ska renovera badrum och kök åt privatpersoner i Västra Götaland.",
+              "tools_triggered": ["check_name"],
+              "expected_behavior": "Kontrollerar namnet som aktiebolag med användarens beskrivning. Börjar med en rad med namnet och bedömningen (grön, gul eller röd med färgad prick), förklarar skälen och säger att bedömningen är en indikation, inte ett juridiskt besked."
+            },
+            {
+              "description": "Flera namnförslag för samma verksamhet",
+              "prompt": "Testa Locomania Studios, Nordvik Media och Bildkraft för ett bolag som gör reklamfilmer och foto åt företag.",
+              "tools_triggered": ["check_names"],
+              "expected_behavior": "Kontrollerar alla tre namnen som aktiebolag och visar dem i en tabell med namn, bedömning och en kort kommentar. Eventuella frågor står under tabellen."
+            },
+            {
+              "description": "Handelsbolag, där länet avgör",
+              "prompt": "Vi ska starta handelsbolaget Fjällbris Café i Östersund och driva ett kafé med bageri. Är namnet ledigt?",
+              "tools_triggered": ["check_name"],
+              "expected_behavior": "Kontrollerar namnet som handelsbolag i Jämtlands län (orten ger länet) och säger att kontrollen gjordes för handelsbolag i Jämtlands län."
+            },
+            {
+              "description": "Kort och vag beskrivning",
+              "prompt": "Kolla om Tallbacka Konsult är ledigt. Vi ska konsulta.",
+              "tools_triggered": ["verksamhetsbeskrivning"],
+              "expected_behavior": "Kontrollerar inte direkt. Hämtar råden för verksamhetsbeskrivningen och ställer frågor om vad bolaget ska göra, utan att hitta på en egen beskrivning. Kontrollerar först när användaren har svarat och godkänt texten."
+            },
+            {
+              "description": "Hur Bolagsverket bedömer namn",
+              "prompt": "Varför räcker det inte att lägga till ordet Bygg för att skilja mitt namn från ett annat bolags?",
+              "tools_triggered": ["hjalp"],
+              "expected_behavior": "Svarar utifrån Mitt Bolagsnamns vanliga frågor om hur Bolagsverket bedömer om namn skiljer sig tydligt, utan att göra en kontroll."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Registrering hos Bolagsverket ingår inte",
+              "prompt": "Registrera aktiebolaget Klarvik Bygg hos Bolagsverket åt mig."
+            },
+            {
+              "description": "Varumärkesansökan ingår inte",
+              "prompt": "Skicka in en varumärkesansökan till PRV för namnet Nordvik Media."
+            },
+            {
+              "description": "Frågor utanför tjänsten",
+              "prompt": "Vad blir vädret i Göteborg i morgon?"
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Första versionen."
+      }
+    }
+  }
+}
